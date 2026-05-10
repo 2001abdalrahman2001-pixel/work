@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>وظفني - ابحث عن شغفك</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>وظفني - تواصل عبر تلجرام</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
@@ -14,7 +14,6 @@
 
         :root {
             --accent: #6366f1;
-            --accent-dark: #4f46e5;
             --glass: rgba(255, 255, 255, 0.08);
             --border: rgba(255, 255, 255, 0.15);
         }
@@ -33,7 +32,7 @@
             overflow-x: hidden;
         }
 
-        /* خلفية متحركة محسنة */
+        /* خلفية متحركة */
         .blob {
             position: fixed;
             width: 250px;
@@ -51,7 +50,7 @@
             100% { transform: translate(100px, 80px); }
         }
 
-        /* القسم الأول */
+        /* القسم الأول: اسم الموقع */
         header {
             background: var(--glass);
             backdrop-filter: blur(12px);
@@ -75,7 +74,7 @@
             margin-top: 6px;
         }
 
-        /* القسم الثاني */
+        /* القسم الثاني: عن الموقع */
         .info-card {
             background: var(--glass);
             backdrop-filter: blur(12px);
@@ -93,7 +92,7 @@
             gap: 6px;
         }
 
-        /* زر قدم الآن */
+        /* زر قدم الآن (كما كان) */
         .cta-container {
             text-align: center;
             margin: 20px 0 20px;
@@ -117,7 +116,7 @@
             box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
         }
 
-        /* النموذج المنبثق من الأسفل (Bottom Sheet) */
+        /* النموذج المنبثق من الأسفل (Bottom Sheet) – نفس التصميم السابق */
         .modal-overlay {
             position: fixed;
             top: 0;
@@ -184,7 +183,7 @@
             color: #334155;
             font-size: 0.9rem;
         }
-        input, select {
+        input {
             width: 100%;
             padding: 14px;
             margin-bottom: 22px;
@@ -215,15 +214,6 @@
         .submit-final:active {
             transform: scale(0.97);
         }
-        .toast {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 50px;
-            text-align: center;
-            font-size: 0.85rem;
-            display: none;
-            background: #f1f5f9;
-        }
         .footer-note {
             font-size: 0.7rem;
             text-align: center;
@@ -246,12 +236,12 @@
     </header>
 
     <div class="info-card">
-        <h3>✨ كيف نعمل؟</h3>
-        <p>نقوم بربط طلبك مباشرة بقاعدة بياناتنا عبر <strong>بوت تلجرام آمن</strong>، حيث يتم فرز اختصاصك وعرضه على أصحاب العمل المناسبين في مدينتك بكل خصوصية وسرعة.</p>
+        <h3> كيف نعمل؟</h3>
+        <p>نقوم بربط طلبك مباشرة عبر <strong>بوت تلجرام</strong>، حيث يتم إرسال اختصاصك ومدينتك إلى جهة العمل المناسبة بكل خصوصية.</p>
     </div>
 
     <div class="cta-container">
-        <button class="apply-btn" id="openModalBtn">✨ قدم الآن</button>
+        <button class="apply-btn" id="openModalBtn"> قدم الآن</button>
     </div>
 
     <!-- الـ bottom sheet -->
@@ -267,20 +257,17 @@
             <label>📍 المدينة</label>
             <input type="text" id="city" placeholder="أين تبحث عن عمل؟ (مثال: دبي، الرياض)">
 
-            <label>🔗 رابط السيرة الذاتية (اختياري)</label>
-            <input type="text" id="cvLink" placeholder="رابط Google Drive / Dropbox">
+            <label>💬 خبرات إضافية (اختياري)</label>
+            <input type="text" id="extra" placeholder="مهاراتك أو سنوات الخبرة">
 
-            <button class="submit-final" id="sendBtn">🚀 إرسال الطلب للبوت</button>
-            <div id="toastMsg" class="toast"></div>
-            <div class="footer-note">🔐 سيتم إرسال طلبك إلى تلجرام بسرية تامة</div>
+            <button class="submit-final" id="sendBtn">🚀 إرسال عبر تلجرام</button>
+            <div class="footer-note">🔐 سيتم نقلك إلى التلجرام مع رسالة جاهزة – أنت من يضغط إرسال</div>
         </div>
     </div>
 
     <script>
-        // --------------------- إعدادات تلجرام ---------------------
-        // ⚠️ استبدل هذه القيم بالبيانات الحقيقية من @BotFather و @userinfobot
-        const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
-        const CHAT_ID   = 'YOUR_CHAT_ID_HERE';
+        // ⚠️ ضع هنا اسم البوت الخاص بك (بدون @)
+        const BOT_USERNAME = "ForatSupport_bot";   
 
         // عناصر DOM
         const openBtn = document.getElementById('openModalBtn');
@@ -289,8 +276,7 @@
         const sendBtn = document.getElementById('sendBtn');
         const specialtyInput = document.getElementById('specialty');
         const cityInput = document.getElementById('city');
-        const cvLinkInput = document.getElementById('cvLink');
-        const toastDiv = document.getElementById('toastMsg');
+        const extraInput = document.getElementById('extra');
 
         // فتح النموذج
         function openModal() {
@@ -310,121 +296,43 @@
             if (e.target === overlay) closeModal();
         });
 
-        // دالة عرض الإشعارات (toast)
-        function showToast(message, isError = false) {
-            toastDiv.style.display = 'block';
-            toastDiv.textContent = message;
-            toastDiv.style.background = isError ? '#fee2e2' : '#dcfce7';
-            toastDiv.style.color = isError ? '#b91c1c' : '#166534';
-            setTimeout(() => {
-                toastDiv.style.display = 'none';
-            }, 4000);
-        }
-
-        // تنقية النص لمنع injection
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, function(m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            });
-        }
-
-        // بناء نص الرسالة
-        function buildMessage(specialty, city, cvLink) {
-            const time = new Date().toLocaleString('ar-EG', { hour12: true });
-            let cvText = cvLink ? `🔗 رابط السيرة: ${cvLink}` : '❌ لم يرفق رابط';
-            return `🌟 *طلب وظيفة جديد - وظفني* 🌟\n━━━━━━━━━━━━━━━\n📌 *الاختصاص:* ${escapeHtml(specialty)}\n📍 *المدينة:* ${escapeHtml(city)}\n📄 ${cvText}\n🕒 *الإرسال:* ${time}\n━━━━━━━━━━━━━━━\n🔐 تم الإرسال عبر بوابة وظفني`;
-        }
-
-        // إرسال إلى تلجرام (حقيقي أو تجريبي)
-        async function sendToTelegram(text) {
-            if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || CHAT_ID === 'YOUR_CHAT_ID_HERE') {
-                console.warn('⚠️ الوضع التجريبي: لم يتم إعداد التوكن. البيانات التالية سترسل:', text);
-                throw new Error('BOT_NOT_CONFIGURED');
-            }
-            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: CHAT_ID,
-                    text: text,
-                    parse_mode: 'Markdown'
-                })
-            });
-            const data = await res.json();
-            if (!data.ok) throw new Error(data.description || 'فشل الإرسال');
-            return true;
-        }
-
-        // معالج الإرسال
-        sendBtn.addEventListener('click', async () => {
+        // بناء الرسالة
+        function buildMessage() {
             const specialty = specialtyInput.value.trim();
             const city = cityInput.value.trim();
-            const cvLink = cvLinkInput.value.trim();
+            const extra = extraInput.value.trim();
 
-            if (!specialty) {
-                showToast('❌ الرجاء إدخال الاختصاص المهني', true);
-                specialtyInput.focus();
+            if (!specialty || !city) {
+                alert("❌ الرجاء تعبئة الاختصاص والمدينة أولاً");
+                return null;
+            }
+
+            let msg = `📢 *طلب وظيفة جديد* 📢\n━━━━━━━━━━━━━━━\n📌 *الاختصاص:* ${specialty}\n📍 *المدينة:* ${city}`;
+            if (extra) msg += `\n💬 *إضافي:* ${extra}`;
+            msg += `\n━━━━━━━━━━━━━━━\n🕒 تم التقديم عبر موقع وظفني.`;
+            return msg;
+        }
+
+        // الإرسال عبر فتح تلجرام
+        sendBtn.addEventListener('click', () => {
+            const fullMessage = buildMessage();
+            if (!fullMessage) return;
+
+            // التأكد من وجود اسم البوت
+            if (BOT_USERNAME === "YourBotUsername") {
+                alert("⚠️ يرجى إدخال اسم البوت الخاص بك في الكود (مثال: my_bot)");
                 return;
             }
-            if (!city) {
-                showToast('❌ الرجاء إدخال المدينة', true);
-                cityInput.focus();
-                return;
-            }
 
-            // تعطيل الزر مؤقتاً
-            const originalText = sendBtn.innerText;
-            sendBtn.disabled = true;
-            sendBtn.innerText = '⏳ جاري الإرسال ...';
-
-            try {
-                const message = buildMessage(specialty, city, cvLink);
-                await sendToTelegram(message);
-                showToast('✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
-                // تفريغ الحقول
-                specialtyInput.value = '';
-                cityInput.value = '';
-                cvLinkInput.value = '';
-                // إغلاق النموذج بعد نجاح الإرسال
-                setTimeout(() => closeModal(), 1800);
-            } catch (err) {
-                if (err.message === 'BOT_NOT_CONFIGURED') {
-                    showToast('⚠️ وضع تجريبي: تم تسجيل الطلب في وحدة التحكم. أضف التوكن الحقيقي للتفعيل.', true);
-                    console.log('📨 بيانات الطلب:', { specialty, city, cvLink });
-                    setTimeout(() => closeModal(), 1500);
-                } else {
-                    showToast(`❌ فشل الإرسال: ${err.message}`, true);
-                }
-            } finally {
-                sendBtn.disabled = false;
-                sendBtn.innerText = originalText;
-            }
+            const telegramUrl = `https://t.me/${BOT_USERNAME}?text=${encodeURIComponent(fullMessage)}`;
+            window.location.href = telegramUrl;
+            
+            // إغلاق النموذج بعد التوجيه (اختياري)
+            setTimeout(() => closeModal(), 300);
         });
 
         // منع إغلاق النموذج عند النقر داخل المحتوى
         document.getElementById('modalContent').addEventListener('click', (e) => e.stopPropagation());
-
-        // إغلاق بالسحب للأسفل (اختياري)
-        let touchStartY = 0;
-        const modalContent = document.getElementById('modalContent');
-        modalContent.addEventListener('touchstart', (e) => {
-            touchStartY = e.touches[0].clientY;
-        });
-        modalContent.addEventListener('touchmove', (e) => {
-            const delta = e.touches[0].clientY - touchStartY;
-            if (delta > 60 && overlay.classList.contains('active')) {
-                closeModal();
-            }
-        });
-
-        if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
-            console.log('🔧 [تنبيه المطور] قم بتعيين BOT_TOKEN و CHAT_ID لتفعيل الإرسال الحقيقي إلى تلجرام.');
-        }
     </script>
 </body>
 </html>
