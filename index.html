@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>وظفني - ابحث عن شغفك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #6366f1;
+            --accent-dark: #4f46e5;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #0f172a;
+            background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متحركة محسنة */
+        .blob {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: var(--accent);
+            filter: blur(70px);
+            z-index: -1;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite alternate;
+            will-change: transform;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 80px); }
+        }
+
+        /* القسم الأول */
+        header {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 30px 20px;
+            border-radius: 32px;
+            border: 1px solid var(--border);
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c084fc, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        header p {
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        /* القسم الثاني */
+        .info-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 24px;
+            border-radius: 28px;
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+        .info-card h3 {
+            color: #38bdf8;
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* زر قدم الآن */
+        .cta-container {
+            text-align: center;
+            margin: 20px 0 20px;
+        }
+        .apply-btn {
+            background: linear-gradient(135deg, var(--accent), #a855f7);
+            color: white;
+            padding: 16px 35px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border: none;
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.5);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: auto;
+            min-width: 220px;
+        }
+        .apply-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+        }
+
+        /* النموذج المنبثق من الأسفل (Bottom Sheet) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+            z-index: 1000;
+            display: flex;
+            align-items: flex-end;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: white;
+            width: 100%;
+            border-radius: 32px 32px 0 0;
+            padding: 30px 24px 40px;
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            color: #1e293b;
+            box-shadow: 0 -8px 30px rgba(0,0,0,0.2);
+        }
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-header h2 {
+            color: var(--accent);
+            margin: 0;
+            font-size: 1.6rem;
+        }
+        .close-modal {
+            background: #f1f5f9;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: #475569;
+            transition: 0.2s;
+        }
+        .close-modal:active {
+            background: #e2e8f0;
+        }
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+        input, select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 22px;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+        .submit-final {
+            width: 100%;
+            padding: 16px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .submit-final:active {
+            transform: scale(0.97);
+        }
+        .toast {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 0.85rem;
+            display: none;
+            background: #f1f5f9;
+        }
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 18px;
+            color: #94a3b8;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <header>
+        <h1>وظفني</h1>
+        <p>بوابتك الذكية للعمل الحر والنظامي</p>
+    </header>
+
+    <div class="info-card">
+        <h3>✨ كيف نعمل؟</h3>
+        <p>نقوم بربط طلبك مباشرة بقاعدة بياناتنا عبر <strong>بوت تلجرام آمن</strong>، حيث يتم فرز اختصاصك وعرضه على أصحاب العمل المناسبين في مدينتك بكل خصوصية وسرعة.</p>
+    </div>
+
+    <div class="cta-container">
+        <button class="apply-btn" id="openModalBtn">✨ قدم الآن</button>
+    </div>
+
+    <!-- الـ bottom sheet -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent">
+            <div class="modal-header">
+                <h2>📝 بيانات التوظيف</h2>
+                <div class="close-modal" id="closeModalBtn">✕</div>
+            </div>
+            <label>📌 الاختصاص المهني</label>
+            <input type="text" id="specialty" placeholder="مثال: مبرمج تطبيقات، محاسب، مسوق">
+
+            <label>📍 المدينة</label>
+            <input type="text" id="city" placeholder="أين تبحث عن عمل؟ (مثال: دبي، الرياض)">
+
+            <label>🔗 رابط السيرة الذاتية (اختياري)</label>
+            <input type="text" id="cvLink" placeholder="رابط Google Drive / Dropbox">
+
+            <button class="submit-final" id="sendBtn">🚀 إرسال الطلب للبوت</button>
+            <div id="toastMsg" class="toast"></div>
+            <div class="footer-note">🔐 سيتم إرسال طلبك إلى تلجرام بسرية تامة</div>
+        </div>
+    </div>
+
+    <script>
+        // --------------------- إعدادات تلجرام ---------------------
+        // ⚠️ استبدل هذه القيم بالبيانات الحقيقية من @BotFather و @userinfobot
+        const BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+        const CHAT_ID   = 'YOUR_CHAT_ID_HERE';
+
+        // عناصر DOM
+        const openBtn = document.getElementById('openModalBtn');
+        const overlay = document.getElementById('modalOverlay');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const sendBtn = document.getElementById('sendBtn');
+        const specialtyInput = document.getElementById('specialty');
+        const cityInput = document.getElementById('city');
+        const cvLinkInput = document.getElementById('cvLink');
+        const toastDiv = document.getElementById('toastMsg');
+
+        // فتح النموذج
+        function openModal() {
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // إغلاق النموذج
+        function closeModal() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal();
+        });
+
+        // دالة عرض الإشعارات (toast)
+        function showToast(message, isError = false) {
+            toastDiv.style.display = 'block';
+            toastDiv.textContent = message;
+            toastDiv.style.background = isError ? '#fee2e2' : '#dcfce7';
+            toastDiv.style.color = isError ? '#b91c1c' : '#166534';
+            setTimeout(() => {
+                toastDiv.style.display = 'none';
+            }, 4000);
+        }
+
+        // تنقية النص لمنع injection
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // بناء نص الرسالة
+        function buildMessage(specialty, city, cvLink) {
+            const time = new Date().toLocaleString('ar-EG', { hour12: true });
+            let cvText = cvLink ? `🔗 رابط السيرة: ${cvLink}` : '❌ لم يرفق رابط';
+            return `🌟 *طلب وظيفة جديد - وظفني* 🌟\n━━━━━━━━━━━━━━━\n📌 *الاختصاص:* ${escapeHtml(specialty)}\n📍 *المدينة:* ${escapeHtml(city)}\n📄 ${cvText}\n🕒 *الإرسال:* ${time}\n━━━━━━━━━━━━━━━\n🔐 تم الإرسال عبر بوابة وظفني`;
+        }
+
+        // إرسال إلى تلجرام (حقيقي أو تجريبي)
+        async function sendToTelegram(text) {
+            if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || CHAT_ID === 'YOUR_CHAT_ID_HERE') {
+                console.warn('⚠️ الوضع التجريبي: لم يتم إعداد التوكن. البيانات التالية سترسل:', text);
+                throw new Error('BOT_NOT_CONFIGURED');
+            }
+            const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: CHAT_ID,
+                    text: text,
+                    parse_mode: 'Markdown'
+                })
+            });
+            const data = await res.json();
+            if (!data.ok) throw new Error(data.description || 'فشل الإرسال');
+            return true;
+        }
+
+        // معالج الإرسال
+        sendBtn.addEventListener('click', async () => {
+            const specialty = specialtyInput.value.trim();
+            const city = cityInput.value.trim();
+            const cvLink = cvLinkInput.value.trim();
+
+            if (!specialty) {
+                showToast('❌ الرجاء إدخال الاختصاص المهني', true);
+                specialtyInput.focus();
+                return;
+            }
+            if (!city) {
+                showToast('❌ الرجاء إدخال المدينة', true);
+                cityInput.focus();
+                return;
+            }
+
+            // تعطيل الزر مؤقتاً
+            const originalText = sendBtn.innerText;
+            sendBtn.disabled = true;
+            sendBtn.innerText = '⏳ جاري الإرسال ...';
+
+            try {
+                const message = buildMessage(specialty, city, cvLink);
+                await sendToTelegram(message);
+                showToast('✅ تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+                // تفريغ الحقول
+                specialtyInput.value = '';
+                cityInput.value = '';
+                cvLinkInput.value = '';
+                // إغلاق النموذج بعد نجاح الإرسال
+                setTimeout(() => closeModal(), 1800);
+            } catch (err) {
+                if (err.message === 'BOT_NOT_CONFIGURED') {
+                    showToast('⚠️ وضع تجريبي: تم تسجيل الطلب في وحدة التحكم. أضف التوكن الحقيقي للتفعيل.', true);
+                    console.log('📨 بيانات الطلب:', { specialty, city, cvLink });
+                    setTimeout(() => closeModal(), 1500);
+                } else {
+                    showToast(`❌ فشل الإرسال: ${err.message}`, true);
+                }
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerText = originalText;
+            }
+        });
+
+        // منع إغلاق النموذج عند النقر داخل المحتوى
+        document.getElementById('modalContent').addEventListener('click', (e) => e.stopPropagation());
+
+        // إغلاق بالسحب للأسفل (اختياري)
+        let touchStartY = 0;
+        const modalContent = document.getElementById('modalContent');
+        modalContent.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        });
+        modalContent.addEventListener('touchmove', (e) => {
+            const delta = e.touches[0].clientY - touchStartY;
+            if (delta > 60 && overlay.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        if (BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE') {
+            console.log('🔧 [تنبيه المطور] قم بتعيين BOT_TOKEN و CHAT_ID لتفعيل الإرسال الحقيقي إلى تلجرام.');
+        }
+    </script>
+</body>
+</html>
